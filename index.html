@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>凌陌童話工作室 | Persona</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Noto Sans TC", "ui-sans-serif", "system-ui"],
+              display: ["Space Grotesk", "Noto Sans TC", "sans-serif"],
+            },
+            boxShadow: {
+              soft: "0 18px 45px rgba(139, 92, 246, 0.14)",
+              glow: "0 0 0 1px rgba(244, 114, 182, 0.18), 0 20px 55px rgba(236, 72, 153, 0.18)",
+            },
+            colors: {
+              blush: {
+                50: "#fff1fb",
+                100: "#ffe3f5",
+                200: "#ffc7eb",
+                300: "#ff9ed7",
+                400: "#fb6fbf",
+                500: "#f43f9d",
+                600: "#db2e84",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at top left, rgba(236, 72, 153, 0.18), transparent 28%),
+          radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.18), transparent 26%),
+          linear-gradient(180deg, #fdf2fb 0%, #f5e8ff 48%, #f8f1ff 100%);
+      }
+
+      .grid-overlay {
+        background-image:
+          linear-gradient(rgba(167, 139, 250, 0.12) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(167, 139, 250, 0.12) 1px, transparent 1px);
+        background-size: 40px 40px;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 92%);
+      }
+
+      .glass {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+      }
+
+      .hover-card {
+        transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background-color 220ms ease;
+      }
+
+      .hover-card:hover {
+        transform: translateY(-4px) scale(1.05);
+        box-shadow: 0 0 0 1px rgba(244, 114, 182, 0.22), 0 20px 50px rgba(168, 85, 247, 0.18);
+      }
+
+      .tag {
+        box-shadow: inset 0 0 0 1px rgba(244, 114, 182, 0.16);
+      }
+
+      .shine {
+        background: linear-gradient(90deg, #f43f9d, #fb7185, #a855f7);
+      }
+
+      .progress-wrap:hover .progress-bar {
+        box-shadow: 0 0 18px rgba(244, 114, 182, 0.55);
+        filter: saturate(1.1);
+      }
+    </style>
+  </head>
+  <body class="font-sans text-slate-800 antialiased selection:bg-rose-200 selection:text-slate-950">
+    <div class="grid-overlay pointer-events-none fixed inset-0 opacity-70"></div>
+    <div class="pointer-events-none fixed -left-16 top-24 h-56 w-56 rounded-full bg-pink-300/25 blur-3xl"></div>
+    <div class="pointer-events-none fixed right-0 top-1/3 h-72 w-72 rounded-full bg-purple-300/25 blur-3xl"></div>
+
+    <header class="sticky top-0 z-50 border-b border-white/70 bg-white/70 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+        <a href="#hero" class="group flex items-center gap-3">
+          <div class="hover-card flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 via-rose-400 to-fuchsia-500 text-white shadow-soft">
+            <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+          </div>
+          <div>
+            <p class="font-display text-sm font-bold tracking-[0.24em] text-purple-700 uppercase">凌陌童話工作室</p>
+          </div>
+        </a>
+
+        <nav class="hidden items-center gap-2 md:flex">
+          <a href="#hero" class="hover-card rounded-full px-4 py-2 text-sm font-medium text-slate-700 hover:bg-white/90 hover:text-pink-600">關於我</a>
+          <a href="#profile" class="hover-card rounded-full px-4 py-2 text-sm font-medium text-slate-700 hover:bg-white/90 hover:text-pink-600">核心特質</a>
+          <a href="#balance" class="hover-card rounded-full px-4 py-2 text-sm font-medium text-slate-700 hover:bg-white/90 hover:text-pink-600">生活與專業</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" class="relative overflow-hidden">
+        <div class="mx-auto grid min-h-[92vh] max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:px-8">
+          <div class="relative z-10 max-w-2xl">
+            <h1 class="mt-6 font-display text-5xl font-black tracking-tight text-slate-900 sm:text-6xl lg:text-7xl">
+              這學期會
+              <span class="bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-600 bg-clip-text text-transparent">All pass</span>
+            </h1>
+            <p class="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
+              我是黃玟韶，喜歡把認真、效率和一點點可愛感放在同一個畫面裡。做事不拖泥帶水，風格清爽，目標明確，出手要漂亮。
+            </p>
+
+            <div class="mt-8 flex flex-wrap gap-4">
+              <a href="mailto:huang@example.com" class="hover-card inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-soft hover:bg-pink-600">
+                <i class="fa-solid fa-envelope"></i>
+                聯絡我
+              </a>
+              <a href="https://instagram.com/" target="_blank" rel="noreferrer" class="hover-card inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 hover:border-pink-300 hover:text-pink-600">
+                <i class="fa-brands fa-instagram"></i>
+                Instagram
+              </a>
+              <a href="https://line.me/" target="_blank" rel="noreferrer" class="hover-card inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 hover:border-pink-300 hover:text-pink-600">
+                <i class="fa-brands fa-line"></i>
+                LINE
+              </a>
+            </div>
+          </div>
+
+          <div class="relative z-10 flex justify-center lg:justify-end">
+            <div class="hover-card glass relative w-full max-w-xl rounded-[2rem] p-6 shadow-soft sm:p-8">
+              <div class="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-pink-300/30 blur-3xl"></div>
+              <div class="absolute -bottom-10 left-6 h-32 w-32 rounded-full bg-purple-300/30 blur-3xl"></div>
+
+              <div class="flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
+                <div class="relative">
+                  <div class="absolute inset-0 rounded-full bg-gradient-to-br from-pink-400 via-rose-300 to-fuchsia-500 blur-xl opacity-60"></div>
+                  <div class="relative overflow-hidden rounded-full border-4 border-white bg-white shadow-soft">
+                    <img src="head.jpg" alt="黃玟韶大頭貼" class="h-44 w-44 object-cover sm:h-48 sm:w-48" />
+                  </div>
+                </div>
+
+                <div>
+                  <p class="font-display text-sm font-bold tracking-[0.28em] text-pink-500 uppercase">Persona Avatar</p>
+                  <h2 class="mt-3 font-display text-4xl font-black text-slate-900 sm:text-5xl">黃玟韶</h2>
+                  <p class="mt-3 max-w-md text-sm leading-7 text-slate-600 sm:text-base">
+                    一句話簡介：外表看起來溫柔，做事其實很有主見；喜歡把每個細節收得乾淨俐落。
+                  </p>
+
+                  <div class="mt-5 flex flex-wrap justify-center gap-3 sm:justify-start">
+                    <span class="tag hover-card rounded-full bg-pink-50 px-4 py-2 text-sm font-medium text-pink-700">認真上課</span>
+                    <span class="tag hover-card rounded-full bg-pink-50 px-4 py-2 text-sm font-medium text-pink-700">穩定輸出</span>
+                    <span class="tag hover-card rounded-full bg-pink-50 px-4 py-2 text-sm font-medium text-pink-700">可甜可酷</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                <div class="hover-card rounded-2xl bg-gradient-to-br from-pink-50 to-white p-4 text-center shadow-soft">
+                  <p class="text-xs font-semibold tracking-[0.24em] text-rose-400 uppercase">Mood</p>
+                  <p class="mt-2 text-lg font-bold text-slate-900">Cool</p>
+                </div>
+                <div class="hover-card rounded-2xl bg-gradient-to-br from-pink-50 to-white p-4 text-center shadow-soft">
+                  <p class="text-xs font-semibold tracking-[0.24em] text-rose-400 uppercase">Style</p>
+                  <p class="mt-2 text-lg font-bold text-slate-900">Clean</p>
+                </div>
+                <div class="hover-card rounded-2xl bg-gradient-to-br from-pink-50 to-white p-4 text-center shadow-soft">
+                  <p class="text-xs font-semibold tracking-[0.24em] text-rose-400 uppercase">Focus</p>
+                  <p class="mt-2 text-lg font-bold text-slate-900">High</p>
+                </div>
+                <div class="hover-card rounded-2xl bg-gradient-to-br from-pink-50 to-white p-4 text-center shadow-soft">
+                  <p class="text-xs font-semibold tracking-[0.24em] text-rose-400 uppercase">Vibe</p>
+                  <p class="mt-2 text-lg font-bold text-slate-900">Soft</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="profile" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+        <div class="mb-8 flex items-end justify-between gap-4">
+          <div>
+            <p class="font-display text-sm font-bold tracking-[0.28em] text-pink-500 uppercase">Core Traits</p>
+            <h3 class="mt-2 text-3xl font-black text-slate-900">個人核心檔案</h3>
+          </div>
+          <div class="hidden h-px flex-1 bg-gradient-to-r from-pink-300/80 to-transparent lg:block"></div>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+          <div class="hover-card glass rounded-[2rem] p-6 shadow-soft sm:p-8">
+            <div class="flex items-center gap-3">
+              <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-pink-100 text-pink-600">
+                <i class="fa-solid fa-id-card"></i>
+              </div>
+              <div>
+                <h4 class="text-xl font-black text-slate-900">基本資料</h4>
+                <p class="text-sm text-slate-500">以卡片方式整理個人核心資訊</p>
+              </div>
+            </div>
+
+            <div class="mt-6 grid gap-4 text-sm sm:grid-cols-2">
+              <div class="hover-card rounded-2xl border border-pink-100 bg-white p-4">
+                <p class="text-slate-500">姓名</p>
+                <p class="mt-2 text-lg font-bold text-slate-900">黃玟韶</p>
+              </div>
+              <div class="hover-card rounded-2xl border border-pink-100 bg-white p-4">
+                <p class="text-slate-500">身份標籤</p>
+                <p class="mt-2 text-lg font-bold text-slate-900">學生 / 生活觀察者</p>
+              </div>
+              <div class="hover-card rounded-2xl border border-pink-100 bg-white p-4">
+                <p class="text-slate-500">個性氛圍</p>
+                <p class="mt-2 text-lg font-bold text-slate-900">溫柔但有原則</p>
+              </div>
+              <div class="hover-card rounded-2xl border border-pink-100 bg-white p-4">
+                <p class="text-slate-500">行動模式</p>
+                <p class="mt-2 text-lg font-bold text-slate-900">先想清楚再出手</p>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <p class="text-sm font-bold text-slate-700">個性標籤</p>
+              <div class="mt-3 flex flex-wrap gap-3">
+                <span class="tag hover-card rounded-full bg-rose-50 px-4 py-2 text-sm font-medium text-rose-500">認真</span>
+                <span class="tag hover-card rounded-full bg-rose-50 px-4 py-2 text-sm font-medium text-rose-500">俐落</span>
+                <span class="tag hover-card rounded-full bg-rose-50 px-4 py-2 text-sm font-medium text-rose-500">溫柔堅定</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hover-card glass rounded-[2rem] p-6 shadow-soft sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h4 class="text-xl font-black text-slate-900">核心特質進度條</h4>
+                <p class="mt-2 text-sm text-slate-500">hover 時會更明顯發光，讓層次更有質感。</p>
+              </div>
+              <div class="rounded-2xl border border-pink-100 bg-pink-50 px-4 py-2 text-right">
+                <p class="text-xs font-semibold tracking-[0.24em] text-pink-400 uppercase">Status</p>
+                <p class="text-lg font-bold text-slate-900">Strong</p>
+              </div>
+            </div>
+
+            <div class="mt-8 space-y-5">
+              <div class="progress-wrap hover-card rounded-2xl border border-pink-100 bg-white p-4">
+                <div class="mb-2 flex items-center justify-between text-sm">
+                  <span class="font-medium text-slate-700">學習力</span>
+                  <span class="text-pink-500">92%</span>
+                </div>
+                <div class="h-3 rounded-full bg-pink-100">
+                  <div class="progress-bar shine h-3 w-[92%] rounded-full transition-all duration-300"></div>
+                </div>
+              </div>
+
+              <div class="progress-wrap hover-card rounded-2xl border border-pink-100 bg-white p-4">
+                <div class="mb-2 flex items-center justify-between text-sm">
+                  <span class="font-medium text-slate-700">執行力</span>
+                  <span class="text-pink-500">88%</span>
+                </div>
+                <div class="h-3 rounded-full bg-pink-100">
+                  <div class="progress-bar shine h-3 w-[88%] rounded-full transition-all duration-300"></div>
+                </div>
+              </div>
+
+              <div class="progress-wrap hover-card rounded-2xl border border-pink-100 bg-white p-4">
+                <div class="mb-2 flex items-center justify-between text-sm">
+                  <span class="font-medium text-slate-700">美感</span>
+                  <span class="text-pink-500">85%</span>
+                </div>
+                <div class="h-3 rounded-full bg-pink-100">
+                  <div class="progress-bar shine h-3 w-[85%] rounded-full transition-all duration-300"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="balance" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+        <div class="mb-8">
+          <p class="font-display text-sm font-bold tracking-[0.28em] text-pink-500 uppercase">Balance</p>
+          <h3 class="mt-2 text-3xl font-black text-slate-900">專業與生活的平衡</h3>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-2">
+          <article class="hover-card glass rounded-[2rem] p-6 shadow-soft sm:p-8">
+            <div class="flex items-center justify-between gap-4">
+              <h4 class="text-xl font-black text-slate-900">專業 / 學業專長</h4>
+              <span class="rounded-full bg-pink-100 px-3 py-1 text-xs font-semibold text-pink-600">Professional</span>
+            </div>
+
+            <div class="mt-5 space-y-4">
+              <div class="hover-card flex items-start gap-4 rounded-2xl bg-white p-4">
+                <div class="mt-1 flex h-10 w-10 items-center justify-center rounded-2xl bg-pink-50 text-pink-500">
+                  <i class="fa-solid fa-robot"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-slate-900">專業技能 1：召喚機器人</p>
+                  <p class="mt-1 text-sm leading-6 text-slate-500">把流程自動化、把重複事情交給工具，讓效率更高。</p>
+                </div>
+              </div>
+
+              <div class="hover-card flex items-start gap-4 rounded-2xl bg-white p-4">
+                <div class="mt-1 flex h-10 w-10 items-center justify-center rounded-2xl bg-pink-50 text-pink-500">
+                  <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-slate-900">專業技能 2：這學期很認真上課</p>
+                  <p class="mt-1 text-sm leading-6 text-slate-500">專注課堂內容，穩定吸收知識並按時完成任務。</p>
+                </div>
+              </div>
+
+              <div class="hover-card flex items-start gap-4 rounded-2xl bg-white p-4">
+                <div class="mt-1 flex h-10 w-10 items-center justify-center rounded-2xl bg-pink-50 text-pink-500">
+                  <i class="fa-solid fa-motorcycle"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-slate-900">專業技能 3：每天燕巢小港機車往返</p>
+                  <p class="mt-1 text-sm leading-6 text-slate-500">長途通勤也是一種耐力訓練，代表穩定與抗壓。</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="hover-card glass rounded-[2rem] p-6 shadow-soft sm:p-8">
+            <div class="flex items-center justify-between gap-4">
+              <h4 class="text-xl font-black text-slate-900">生活興趣</h4>
+              <span class="rounded-full bg-rose-100 px-3 py-1 text-xs font-semibold text-rose-500">Lifestyle</span>
+            </div>
+
+            <div class="mt-5 grid gap-4 sm:grid-cols-3">
+              <div class="hover-card rounded-2xl bg-gradient-to-br from-white to-pink-50 p-5 text-center shadow-soft">
+                <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-pink-100 text-pink-500">
+                  <i class="fa-solid fa-cake-candles"></i>
+                </div>
+                <p class="mt-3 font-semibold text-slate-900">烘焙甜點</p>
+              </div>
+              <div class="hover-card rounded-2xl bg-gradient-to-br from-white to-pink-50 p-5 text-center shadow-soft">
+                <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-pink-100 text-pink-500">
+                  <i class="fa-solid fa-person-swimming"></i>
+                </div>
+                <p class="mt-3 font-semibold text-slate-900">游泳</p>
+              </div>
+              <div class="hover-card rounded-2xl bg-gradient-to-br from-white to-pink-50 p-5 text-center shadow-soft">
+                <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-pink-100 text-pink-500">
+                  <i class="fa-solid fa-volleyball"></i>
+                </div>
+                <p class="mt-3 font-semibold text-slate-900">排球</p>
+              </div>
+            </div>
+
+            <div class="mt-6 rounded-[1.75rem] border border-pink-100 bg-white p-5">
+              <p class="text-sm font-bold text-pink-500">生活風格</p>
+              <p class="mt-3 text-base leading-8 text-slate-600">
+                喜歡在甜美和酷感之間找平衡，生活節奏清楚、有點儀式感，保留一點自己喜歡的可愛元素，但整體還是俐落乾淨。
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="mt-6 border-t border-white/80 bg-white/70 py-6 backdrop-blur-xl">
+        <div class="mx-auto max-w-7xl px-4 text-sm text-slate-500 sm:px-6 lg:px-8">
+          <p>© 2026 凌陌童話工作室。保留所有權利。</p>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
